@@ -277,10 +277,11 @@ section{padding:84px 0 0}
 .sel button.on{background:var(--rose2);border-color:var(--rose2);color:#fff}
 .gn{color:var(--mute);margin:0 0 16px;max-width:64ch}
 .pfw{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
-.pft{display:flex;transition:transform .65s cubic-bezier(.7,0,.2,1)}
-.pft .pf{min-width:100%;flex:none}
+.pft{display:flex;width:100%;transition:transform .65s cubic-bezier(.7,0,.2,1)}
+.pft .pf{flex:0 0 100%;width:100%;max-width:100%;min-width:0}
 .pf{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:clamp(24px,4.5vw,52px)}
-.pf h3{font-size:clamp(28px,4vw,42px);margin:10px 0 6px}
+.pf>*{min-width:0}
+.pf h3{font-size:clamp(28px,4vw,42px);margin:10px 0 6px;overflow-wrap:break-word}
 .pf .r{font:italic 500 18.5px Fraunces,"Noto Sans Oriya",serif;color:var(--rose2);margin-bottom:14px}
 .pf p{color:var(--mute);margin:0}
 .pv{display:grid;place-items:center}
@@ -293,6 +294,14 @@ section{padding:84px 0 0}
 .tc.one button.arr,.tc.one .dts2{visibility:hidden}
 #tcnt{color:var(--mute);font-size:13.5px;min-width:48px;text-align:center}
 @media(max-width:900px){.pf{grid-template-columns:1fr;gap:22px}.pv{order:-1}.ring{width:min(210px,62vw);font-size:44px}}
+@media(max-width:640px){
+  .pf{gap:16px;padding:24px 16px 22px;text-align:center}
+  .ring{width:144px;font-size:clamp(24px,7.5vw,34px);padding:12px;line-height:1.15}
+  .pf h3{font-size:clamp(22px,6.2vw,28px);margin:8px 0 4px}
+  .pf .r{font-size:15.5px;margin-bottom:8px}
+  .pf .tick{margin:14px auto 0;text-align:left;max-width:300px}
+  .pf .tick li{font-size:14px;padding:8px 0}
+}
 
 /* Achievements */
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
